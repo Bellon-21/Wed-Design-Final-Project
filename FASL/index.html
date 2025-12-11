@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FASL</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Special+Gothic+Condensed+One&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="Skull">
+        <div class="logo-section">
+          <h1>FASL</h1>
+          <div class="P1">
+            <p>FOOTBALL AGENCY IN SIERRA LEONE</p>
+          </div>
+        </div>
+        <div class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <nav class="navigation">
+          <ul class="nav-links">
+            <li><a href="INDEX.html" class="active">HOME</a></li>
+            <li><a href="players.html">PLAYERS</a></li>
+            <li><a href="matches.html">MATCHES</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="man">
+<section class="hero">
+      <div class="hero-slider">
+        <div class="slide active">
+          <img src="team.jpg" alt="FASL Team">
+          <div class="slide-content">
+            <h2>FOOTBALL AGENCY IN SIERRA LEONE</h2>
+            <p>Discovering and developing young football talent across the country</p>
+            <a href="about.html" class="cta-button">LEARN MORE</a>
+          </div>
+        </div>
+        <div class="slide">
+          <img src="team2.jpg" alt="FASL Training">
+          <div class="slide-content">
+            <h2>PROFESSIONAL TRAINING</h2>
+            <p>Structured pathways and meaningful opportunities for young footballers</p>
+            <a href="players.html" class="cta-button">VIEW PLAYERS</a>
+          </div>
+        </div>
+        <div class="slide">
+          <img src="play.jpg" alt="FASL Matches">
+          <div class="slide-content">
+            <h2>COMPETITIVE EXPOSURE</h2>
+            <p>Creating opportunities locally and internationally</p>
+            <a href="matches.html" class="cta-button">SEE MATCHES</a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="slider-controls">
+        <button class="prev-btn">&lt;</button>
+        <button class="next-btn">&gt;</button>
+        <div class="slider-dots">
+          <span class="dot active" data-slide="0"></span>
+          <span class="dot" data-slide="1"></span>
+          <span class="dot" data-slide="2"></span>
+        </div>
+      </div>
+    </section>
+
+       <section id="Report">
+      <div class="Report_1">
+        <p><strong>SLBC</strong></p>
+        <p>
+          FASL has already supported several athletes in securing trials
+          with premier league clubs, including FC Kallon and East
+          End Lions. <br>Community stakeholders describe the initiative as “a
+          major boost” to youth football development in Sierra Leone.
+        </p>
+      </div>
+
+      <div class="Report_1">
+        <p><strong>AYV</strong></p>
+        <p>
+          FASL has organized showcase tournaments that attracted attention
+          from both local coaches and international scouts. Parents and
+          local coaches applaud the agency for offering structured
+          <br />pathways and meaningful opportunities for young
+          footballers across the country.
+        </p>
+      </div>
+
+      <div class="Report_1">
+        <p><strong>AMAZE TV</strong></p>
+        <p>
+          Amaze TV Sports highlights the growing impact of the Football
+          Agency in Sierra Leone (FASL), calling it “one of the fastest
+          rising platforms for football talent.” <br>The agency continues to
+          support youth players with mentorship, training sessions,
+          and exposure to high level competitions.
+        </p>
+      </div>
+    </section>
+
+    <section class="video-highlight container">
+      <div class="video-wrapper">
+        <video
+          id="highlightVideo"
+          src="highlight.mp4"
+          playsinline
+          autoplay
+          muted
+          loop
+          preload="metadata"
+        ></video>
+      </div>
+      <p class="video-caption">
+        Watch our latest highlights from training & matches.
+      </p>
+    </section>
+</main>
+
+    <script>
+      /* =================================================================
+         HERO SLIDER FUNCTIONALITY
+         =================================================================
+         This section controls the automatic image slider on the homepage.
+         Features include:
+         - Auto-play with 5-second intervals
+         - Manual navigation with prev/next buttons
+         - Direct slide access via dot indicators
+         - Pause on hover for better user experience
+         ================================================================= */
+      
+      // Get all slider elements
+      const slides = document.querySelectorAll('.slide');           // All slide elements
+      const dots = document.querySelectorAll('.dot');               // All dot indicators
+      const prevBtn = document.querySelector('.prev-btn');          // Previous button
+      const nextBtn = document.querySelector('.next-btn');          // Next button
+      let currentSlide = 0;                                       // Track current slide
+      let slideInterval;                                          // Store interval ID
+
+      /* =================================================================
+         SLIDE DISPLAY FUNCTION
+         =================================================================
+         Purpose: Shows a specific slide by index
+         Parameters: index (number) - which slide to show
+         Process:
+         1. Remove 'active' class from all slides and dots
+         2. Add 'active' class to specified slide and dot
+         3. Update currentSlide tracker
+         ================================================================= */
+      function showSlide(index) {
+        // Remove active class from all elements
+        slides.forEach(slide => slide.classList.remove('active'));
+        dots.forEach(dot => dot.classList.remove('active'));
+        
+        // Add active class to target elements
+        slides[index].classList.add('active');
+        dots[index].classList.add('active');
+        currentSlide = index;
+      }
+
+      /* =================================================================
+         NEXT SLIDE FUNCTION
+         =================================================================
+         Purpose: Advances to the next slide
+         Uses modulo operator to loop back to first slide when reaching end
+         ================================================================= */
+      function nextSlide() {
+        currentSlide = (currentSlide + 1) % slides.length;
+        showSlide(currentSlide);
+      }
+
+      /* =================================================================
+         PREVIOUS SLIDE FUNCTION
+         =================================================================
+         Purpose: Goes to previous slide
+         Uses modulo arithmetic to handle negative numbers properly
+         ================================================================= */
+      function prevSlide() {
+        currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+        showSlide(currentSlide);
+      }
+
+      /* =================================================================
+         AUTO-PLAY CONTROL FUNCTIONS
+         =================================================================
+         startAutoSlide: Begins automatic slide rotation
+         stopAutoSlide: Pauses automatic rotation
+         ================================================================= */
+      function startAutoSlide() {
+        slideInterval = setInterval(nextSlide, 5000); // Change slide every 5 seconds
+      }
+
+      function stopAutoSlide() {
+        clearInterval(slideInterval); // Stop the interval
+      }
+
+      /* =================================================================
+         EVENT LISTENERS FOR SLIDER CONTROLS
+         =================================================================
+         These handle user interactions with the slider:
+         - Next/Prev button clicks
+         - Dot indicator clicks
+         - Hover to pause/resume auto-play
+         ================================================================= */
+      
+      // Next button click handler
+      nextBtn.addEventListener('click', () => {
+        nextSlide();
+        stopAutoSlide();      // Stop auto-play temporarily
+        startAutoSlide();     // Restart auto-play
+      });
+
+      // Previous button click handler
+      prevBtn.addEventListener('click', () => {
+        prevSlide();
+        stopAutoSlide();      // Stop auto-play temporarily
+        startAutoSlide();     // Restart auto-play
+      });
+
+      // Dot indicator click handlers
+      dots.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+          showSlide(index);   // Go to clicked slide
+          stopAutoSlide();     // Stop auto-play temporarily
+          startAutoSlide();    // Restart auto-play
+        });
+      });
+
+      // Start auto-play when page loads
+      startAutoSlide();
+
+      /* =================================================================
+         HOVER TO PAUSE FUNCTIONALITY
+         =================================================================
+         Provides better user experience by pausing auto-play when user
+         interacts with the slider area. Resumes when mouse leaves.
+         ================================================================= */
+      const heroSlider = document.querySelector('.hero-slider');
+      heroSlider.addEventListener('mouseenter', stopAutoSlide);   // Pause on hover
+      heroSlider.addEventListener('mouseleave', startAutoSlide);  // Resume on leave
+
+      /* =================================================================
+         MOBILE HAMBURGER MENU FUNCTIONALITY
+         =================================================================
+         Controls the mobile navigation menu:
+         - Toggles menu open/closed when hamburger is clicked
+         - Closes menu when navigation link is clicked
+         - Uses CSS classes for smooth animations
+         ================================================================= */
+      
+      // Get hamburger menu and navigation elements
+      const hamburger = document.querySelector('.hamburger');
+      const navLinks = document.querySelector('.nav-links');
+
+      // Toggle menu when hamburger is clicked
+      hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');    // Animate hamburger to X
+        navLinks.classList.toggle('active');     // Show/hide navigation menu
+      });
+
+      // Close menu when any navigation link is clicked
+      // This provides better UX by automatically closing menu after selection
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+          hamburger.classList.remove('active');   // Reset hamburger icon
+          navLinks.classList.remove('active');    // Hide navigation menu
+        });
+      });
+    </script>
+  </body>
+</html>
